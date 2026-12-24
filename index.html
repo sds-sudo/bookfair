@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>书单 · 校园二手书市</title>
+<script>
+  // 首屏主题脚本：在样式加载前先设好 data-theme，避免深色模式刷新时闪白
+  try {
+    var t = JSON.parse(localStorage.getItem('bookfair.theme.v1'));
+    if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch (e) { /* 读不到就用浅色 */ }
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/core.js" defer></script>
+<script src="js/index.js" defer></script>
+</head>
+<body data-page="home">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">校园二手书市<small>把用过的书，交给下一位同学</small></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" data-nav="home">书单</a>
+      <a href="publish.html" data-nav="publish">发布</a>
+      <a href="mine.html" data-nav="mine">我的</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="who" id="who">学号 1120242211 · 余永飞</span>
+      <button class="theme-btn" id="theme-toggle" type="button" title="切换深色模式">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <h1>在售书单</h1>
+    <p>同学之间转手教材、文学和考研资料，价格白菜、当面交易。</p>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="搜索书名或作者，例如：数学">
+    <div class="chips" id="chips"></div>
+    <label class="check"><input type="checkbox" id="show-sold"> 显示已售</label>
+  </div>
+
+  <p class="count-line" id="count-line">共 0 本</p>
+  <div class="book-grid" id="book-grid"></div>
+</main>
+
+<footer class="footer"><strong>校园二手书市</strong> · 前端开发实验八 · 数据仅保存在本机浏览器</footer>
+
+</body>
+</html>
